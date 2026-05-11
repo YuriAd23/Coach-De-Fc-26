@@ -1,0 +1,283 @@
+/* 1. RESET E FONTES */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --neon: #00ff41;
+    --dark: #05070a;
+    --card-bg: #11141a;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. ESTRUTURA ANTI-ENCOLHIMENTO */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column; /* Organiza: Header -> Main -> Footer */
+    background-color: var(--dark);
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* 3. HEADER */
+header {
+    background: #000;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--neon);
+    flex-shrink: 0;
+
+}
+
+.logo-img { height: 40px; width: auto; }
+
+nav { display: flex; gap: 20px; }
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover { color: var(--neon); text-shadow: 0 0 8px var(--neon); }
+
+/* 4. CONTEÚDO PRINCIPAL (A "MOLA") */
+main, .container {
+    flex: 1 0 auto; 
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+/* 5. BANNER DA HOME */
+.hero-banner {
+    width: 100%;
+    height: 65vh;
+    background: linear-gradient(90deg, rgba(5,7,10,1) 30%, rgba(5,7,10,0) 100%), 
+                url('banner.png') no-repeat center right;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    margin-bottom: 20px;
+}
+
+.hero-content { max-width: 500px; }
+.hero-content h2 { font-family: 'Orbitron', sans-serif; font-size: 3rem; margin-bottom: 1rem; }
+.hero-content span { color: var(--neon); }
+
+/* 6. SECÇÃO DE PRODUTOS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+/* 1. O CARD (O contentor principal) */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* IMPORTANTE: Corta o que sair para fora do card */
+    transition: 0.3s;
+    height: 100%;
+}
+
+/* 2. O CONTENTOR DA IMAGEM (A moldura) */
+.img-container {
+    width: 100%;
+    height: 250px; /* Define a altura fixa da imagem */
+    overflow: hidden; /* Garante que a imagem não flutue */
+    background: #000;
+}
+
+/* 3. A IMAGEM EM SI */
+.service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem preencher o quadrado sem deformar */
+    display: block;
+}
+
+/* 4. O TEXTO ABAIXO DA IMAGEM */
+.card-content {
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Empurra o botão para baixo */
+}
+
+/* 5. AJUSTE DO BOTÃO DENTRO DO CARD */
+.card .btn {
+    margin-top: auto; /* Alinha o botão sempre no fundo */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card:hover { border-color: var(--neon); transform: translateY(-5px); }
+
+.product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.6rem;
+    color: var(--neon);
+    font-weight: 800;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+/* 7. SECÇÃO DE CONTATOS (REFORMULADA) */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-info h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    font-size: 2rem;
+}
+
+.contact-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--neon);
+}
+
+.contact-item h4 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.contact-item p { color: #ccc; }
+
+/* FORMULÁRIO */
+form {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid var(--border);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    border: 1px solid var(--border);
+    color: #fff;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--neon);
+    outline: none;
+}
+
+/* 8. BOTÕES */
+.btn {
+    display: inline-block;
+    background: var(--neon);
+    color: #000;
+    padding: 14px 25px;
+    text-decoration: none;
+    font-weight: 800;
+    font-family: 'Orbitron', sans-serif;
+    border-radius: 4px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: auto;
+}
+
+.btn:hover { background: #fff; transform: scale(1.02); }
+
+/* 9. FOOTER */
+footer {
+    flex-shrink: 0;
+    background: #000;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; padding: 20px; }
+    .hero-banner { text-align: center; justify-content: center; }
+    .hero-content { max-width: 100%; }
+}
+/* --- SECÇÃO DE DICAS (NOVO) --- */
+.tips-section {
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+
+.tip-card {
+    padding: 30px;
+    /* !important garante que esta borda lateral aparece mesmo com outros estilos */
+    border-left: 4px solid var(--neon) !important; 
+    background: linear-gradient(145deg, #11141a, #05070d);
+}
+
+.tip-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.tip-icon {
+    font-size: 1.5rem;
+}
+
+.tip-card h4 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.tip-card p {
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.6;
+}
